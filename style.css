@@ -1,0 +1,109 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: #f2f2f2;
+    overflow: hidden;
+}
+
+.subscribe-container {
+    position: absolute;
+    right: 30px;
+    bottom: 30px;
+
+    & .box {
+        background: #fff;
+        display: flex;
+        align-items: center;
+        border-radius: 6px;
+        padding: 15px 25px 15px 15px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        position: relative;
+        animation: show_box 0.8s ease forwards;
+
+        &.hidden {
+            animation: hide_box 0.8s ease forwards;
+        }
+
+        & .close-icon {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            color: #666;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: color 0.3s ease;
+
+            &:hover {
+                color: #000;
+            }
+        }
+
+        & .logo {
+            height: 90px;
+            width: 90px;
+            margin-right: 15px;
+
+            & img {
+                height: 100%;
+                width: 100%;
+                object-fit: cover;
+            }
+        }
+
+        & .content-right {
+            display: flex;
+            flex-direction: column;
+
+            & .title {
+                font-size: 18px;
+                font-weight: 600;
+                color: #333;
+            }
+
+            & .description {
+                font-size: 14px;
+                color: #666;
+                margin: 2px 0 8px 0;
+            }
+
+            & .sub-link {
+                font-size: 18px;
+                font-weight: 500;
+                display: block;
+                padding: 8px 0;
+                background: #24d8fc;
+                border-radius: 6px;
+                color: #fff;
+                text-align: center;
+                text-decoration: none;
+                transition: background-color 0.4s ease;
+
+                &:hover {
+                    background-color: #03bde2;
+                }
+            }
+        }
+    }
+}
+
+@keyframes show_box {
+    0% { transform: translateX(100%); }
+    40% { transform: translateX(-5%); }
+    80% { transform: translateX(0%); }
+    100% { transform: translateX(-10px); }
+}
+
+@keyframes hide_box {
+    0% { transform: translateX(0%); }
+    40% { transform: translateX(5%); }
+    80% { transform: translateX(0%); }
+    100% { transform: translateX(calc(100% + 35px)); }
+}
